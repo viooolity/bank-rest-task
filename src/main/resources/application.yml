@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bank_db
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/migration/changelog-master.yaml
+
+server:
+  port: 8080
+  error:
+    include-message: always
+security:
+  encrypt:
+    key: ${SECURITY_ENCRYPT_KEY:MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTI=}
+jwt:
+  secret: ${JWT_SECRET:defaultSecretKeyThatIsLongEnough12345}
+  expirationMs: 86400000
+
